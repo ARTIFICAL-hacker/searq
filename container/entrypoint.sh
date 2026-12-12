@@ -97,7 +97,7 @@ EOF
 }
 
 cat <<EOF
-SearXNG $__SEARXNG_VERSION
+SEARQ
 EOF
 
 # Check for volume mounts
