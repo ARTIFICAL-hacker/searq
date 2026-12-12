@@ -23,7 +23,13 @@ RUN set -eux -o pipefail; \
     -exec brotli -9 -k {} + \
     -exec gzip --test {}.gz + \
     -exec brotli --test {}.br +
-RUN ./.venv/bin/python -m searx.version freeze
+RUN printf '%s\n' \
+    'VERSION_STRING = "SEARQ"' \
+    'VERSION_TAG = "SEARQ"' \
+    'DOCKER_TAG = "SEARQ"' \
+    'GIT_URL = "unknown"' \
+    'GIT_BRANCH = "master"' \
+    > ./searx/version_frozen.py
 FROM docker.io/searxng/base:searxng AS dist
 
 COPY --chown=977:977 --from=builder /usr/local/searxng/.venv/ ./.venv/
